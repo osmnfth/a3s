@@ -1,0 +1,22 @@
+{
+  "name": "a3s",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A3S — Accessible Signage Specification System",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "test": "vitest run --exclude \"**/*.liblouis.test.ts\"",
+    "test:liblouis": "vitest run -t liblouis packages/core/src/braille-engine/**/*.liblouis.test.ts",
+    "dev:api": "tsx packages/api/src/server.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5",
+    "tsx": "^4.16.5",
+    "@types/node": "^20.14.15"
+  }
+}

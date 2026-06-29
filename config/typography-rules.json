@@ -1,0 +1,39 @@
+{
+  "viewingDistanceBands": [
+    { "id": "close", "maxDistanceMeters": 1.5, "capHeightMm": 15, "minFontSizePt": 24 },
+    { "id": "medium", "maxDistanceMeters": 6, "capHeightMm": 40, "minFontSizePt": 64 },
+    { "id": "far", "maxDistanceMeters": 15, "capHeightMm": 100, "minFontSizePt": 160 }
+  ],
+  "scaleFactor": 1.25,
+  "importanceWeight": {
+    "low": 1,
+    "medium": 1.15,
+    "high": 1.4
+  },
+  "fontWeightRules": {
+    "primaryLabel": "bold",
+    "secondaryLabel": "regular",
+    "minWeightForLowContrastBackground": "bold"
+  },
+  "fontCategories": {
+    "sansSerifPrimary": {
+      "role": "primary",
+      "fallbackStack": ["Arial", "Helvetica", "Liberation Sans", "sans-serif"],
+      "decorative": false
+    },
+    "sansSerifSecondary": {
+      "role": "secondary",
+      "fallbackStack": ["Verdana", "Tahoma", "sans-serif"],
+      "decorative": false
+    }
+  },
+  "alignment": {
+    "default": "left",
+    "room_sign": "left",
+    "directional": "center",
+    "corridor": "left",
+    "multi_language": "left"
+  },
+  "lineSpacingFactor": 1.4,
+  "letterSpacingEm": 0.02
+}

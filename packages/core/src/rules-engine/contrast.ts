@@ -1,0 +1,44 @@
+import type { AccessibilityRules } from '../types';
+
+function hexToRgb(hex: string): [number, number, number] {
+  const normalized = hex.replace('#', '');
+  const full =
+    normalized.length === 3
+      ? normalized
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : normalized;
+  const intVal = parseInt(full, 16);
+  return [(intVal >> 16) & 255, (intVal >> 8) & 255, intVal & 255];
+}
+
+function channelLuminance(channel8bit: number): number {
+  const c = channel8bit / 255;
+  return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+}
+
+/** WCAG 2.1 relative luminance for a single sRGB color. */
+export function relativeLuminance(hex: string): number {
+  const [r, g, b] = hexToRgb(hex);
+  return 0.2126 * channelLuminance(r) + 0.7152 * channelLuminance(g) + 0.0722 * channelLuminance(b);
+}
+
+/** WCAG 2.1 contrast ratio between two sRGB colors, always >= 1. */
+export function contrastRatio(foregroundHex: string, backgroundHex: string): number {
+  const l1 = relativeLuminance(foregroundHex);
+  const l2 = relativeLuminance(backgroundHex);
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+export function checkContrastAA(
+  ratio: number,
+  fontSizePt: number,
+  rules: AccessibilityRules
+): { pass: boolean; required: number } {
+  const isLargeText = fontSizePt >= rules.contrast.largeTextMinPt;
+  const required = isLargeText ? rules.contrast.minRatioLargeText : rules.contrast.minRatioNormalText;
+  return { pass: ratio >= required, required };
+}

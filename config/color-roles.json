@@ -1,0 +1,9 @@
+{
+  "defaultTheme": {
+    "background": "#FFFFFF",
+    "textPrimary": "#000000",
+    "textSecondary": "#333333",
+    "warning": "#B00020",
+    "navigationIndicator": "#0B5FFF"
+  }
+}

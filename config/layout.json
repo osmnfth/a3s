@@ -1,0 +1,15 @@
+{
+  "unit": "mm",
+  "grid": 4,
+  "margins": { "top": 12, "right": 12, "bottom": 12, "left": 12 },
+  "brailleOffsetFromTextMm": 6,
+  "brailleLineHeightMm": 10,
+  "minWidthMm": 150,
+  "minHeightMm": 100,
+  "signTemplates": {
+    "room_sign": ["primaryLabel", "secondaryLabel?", "braille"],
+    "directional": ["arrowIcon", "primaryLabel", "destinationRow*", "braille"],
+    "corridor": ["destinationRow*", "braille"],
+    "multi_language": ["languageBlock*", "braille"]
+  }
+}

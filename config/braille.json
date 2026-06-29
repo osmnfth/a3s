@@ -1,0 +1,14 @@
+{
+  "encoding": "utf-8",
+  "forceUppercase": false,
+  "tablePrefix": "tables/",
+  "displayTable": "unicode.dis",
+  "languageTables": {
+    "el": "el.ctb",
+    "en": "en-us-g2.ctb"
+  },
+  "fallback": {
+    "enabled": true,
+    "engine": "mock"
+  }
+}

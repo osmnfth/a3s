@@ -1,0 +1,22 @@
+{
+  "label": {
+    "maxLength": 40
+  },
+  "abbreviations": {
+    "approved": ["WC", "EU", "ID"],
+    "ambiguousPattern": "\\b[A-Z]{2,5}\\b"
+  },
+  "contrast": {
+    "minRatioNormalText": 4.5,
+    "minRatioLargeText": 3.0,
+    "largeTextMinPt": 24
+  },
+  "languageNormalization": {
+    "el": "el",
+    "gr": "el",
+    "greek": "el",
+    "en": "en",
+    "eng": "en",
+    "english": "en"
+  }
+}
