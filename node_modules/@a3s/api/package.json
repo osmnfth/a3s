@@ -1,0 +1,20 @@
+{
+  "name": "@a3s/api",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/server.js",
+  "scripts": {
+    "start": "node dist/server.js",
+    "dev": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@a3s/core": "*",
+    "@a3s/layout": "*",
+    "@a3s/wayfinding": "*",
+    "@a3s/export": "*",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21"
+  }
+}

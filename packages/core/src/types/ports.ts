@@ -23,7 +23,7 @@ export interface ExportBundle {
 }
 
 export interface ExportService {
-  exportAll(plan: SignLayoutPlan, formats: ExportFormat[], context: ExportContext): ExportBundle;
+  exportAll(plan: SignLayoutPlan, formats: ExportFormat[], context: ExportContext): Promise<ExportBundle>;
 }
 
 export interface ExportContext {

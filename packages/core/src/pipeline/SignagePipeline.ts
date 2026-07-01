@@ -76,7 +76,7 @@ export class SignagePipeline {
     const compliance = this.buildComplianceReport(typography, theme, signage.normalizedLabel, distanceMeters);
 
     const exportBundle = this.deps.exportService
-      ? this.deps.exportService.exportAll(layout, options.formats ?? ['svg', 'json'], { signage, braille, typography })
+      ? await this.deps.exportService.exportAll(layout, options.formats ?? ['svg', 'json'], { signage, braille, typography })
       : undefined;
 
     return {

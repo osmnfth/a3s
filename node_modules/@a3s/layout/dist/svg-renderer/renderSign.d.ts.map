@@ -1,0 +1,1 @@
+{"version":3,"file":"renderSign.d.ts","sourceRoot":"","sources":["../../src/svg-renderer/renderSign.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,cAAc,EAAc,UAAU,EAAE,cAAc,EAAY,MAAM,WAAW,CAAC;AAkBlG,yFAAyF;AACzF,qBAAa,iBAAkB,YAAW,cAAc;IACtD,MAAM,CAAC,IAAI,EAAE,UAAU,GAAG,cAAc;CAqBzC"}

@@ -39,11 +39,17 @@ export class LiblouisWasmAdapter implements BrailleTranslator {
     const tableList = `${config.tablePrefix}${config.displayTable},${config.tablePrefix}${table}`;
     const inputText = config.forceUppercase ? text.toUpperCase() : text;
 
-    let unicodeBraille: string;
+    let unicodeBraille: string | null;
     try {
       unicodeBraille = liblouis.translateString(tableList, inputText);
     } catch (cause) {
       throw new BrailleEngineError(`Liblouis failed to translate text using table "${table}".`, cause);
+    }
+
+    if (unicodeBraille == null) {
+      throw new BrailleEngineError(
+        `Liblouis returned null for table "${table}" — the table file may not be accessible at "${tableList}".`
+      );
     }
 
     return {
